@@ -1,0 +1,14 @@
+# Le bot Meep sur le VPS de Kévin (ADR-046). Installé par bot/vps/installer.sh dans /opt/meep-bot.
+# Le jeton du bot vit dans /opt/meep-bot/.env (lisible par root seul), jamais dans ce fichier ni dans l'image.
+name: meep-bot
+
+services:
+  bot:
+    image: ghcr.io/kuamyu/meep-bot:latest
+    pull_policy: always
+    container_name: meep-bot
+    restart: unless-stopped
+    env_file: .env
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
