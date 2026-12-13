@@ -14,13 +14,16 @@ NOM=machine-linux
 echo "1/4 Outils de base…"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq curl git jq tar xvfb xauth libgtk-3-0t64 libnss3 libxss1 libasound2t64 libgbm1 >/dev/null || \
-  apt-get install -y -qq curl git jq tar xvfb xauth libgtk-3-0 libnss3 libxss1 libasound2 libgbm1 >/dev/null
+apt-get install -y -qq curl git gh jq tar xvfb xauth libgtk-3-0t64 libnss3 libxss1 libasound2t64 libgbm1 >/dev/null || \
+  apt-get install -y -qq curl git gh jq tar xvfb xauth libgtk-3-0 libnss3 libxss1 libasound2 libgbm1 >/dev/null
 
 echo "2/4 Docker…"
 command -v docker >/dev/null 2>&1 || curl -fsSL https://get.docker.com | sh
 id "$COMPTE" >/dev/null 2>&1 || useradd -m -s /bin/bash "$COMPTE"
 usermod -aG docker "$COMPTE"
+# Comme sur les machines de GitHub, les étapes qui installent un outil (sudo apt) passent sans mot de passe.
+echo "$COMPTE ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/meep-runner
+chmod 440 /etc/sudoers.d/meep-runner
 
 echo "3/4 Image Wine d'electron-builder (environ 2 Go, une seule fois)…"
 docker pull -q electronuserland/builder:wine
